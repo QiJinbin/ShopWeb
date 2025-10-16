@@ -1,0 +1,43 @@
+ %windir%\system32\inetsrv\appcmd unlock config -section:system.webServer/handlers
+
+%windir%\system32\inetsrv\appcmd unlock config -section:system.webServer/modules
+
+
+安装系统   。NET 扩展相关  控制面板   万维网服务  应用 
+
+Orderjob.cs   执行定时任务 
+OrderStatus = 2  支付成功等待发货
+OrderStatus = 5  后台确认完成或者用户确认收货
+OrderType = 0 普通订单1经典团购订单2火拼团订单 3 限时抢购订单 4 预售订单 6服务订单
+
+this.ManagementCountDownOrders();  限时购订单过期没付款，自动关闭
+SELECT O.OrderId,O.CountDownBuyId,OI.Quantity,OI.ProductId,OI.SkuId,O.BalanceAmount,O.UserId FROM Hishop_Orders O INNER JOIN Hishop_OrderItems OI ON O.OrderId=OI.OrderId WHERE O.CountDownBuyId > 0 AND O.OrderStatus = 1 AND dateadd (Minute, @CountDownTime, O.OrderDate) <= getdate ()
+
+this.ManagementFightGroupOrders();  Hishop_FightGroups 表 相关  未使用过 
+this.ManagePreSaleOrders()  预售订单 过期未付尾款,自动关闭，还原抵扣的积分
+this.ManagementOrders()  过期未付款 自动关闭 还原积分   未找到结果 
+
+this.ProcessOrderServiceOver(); 处理订单服务结束  首先处理积分  
+
+
+
+
+D:\商城web\Hidistro.Entities\Members\TradeTypes.cs  余额 类型
+
+D:\商城web\Hidistro.UI.SaleSystem.Tags\TradeTypesColumncs.cs   显示部分 
+
+D:\商城web\Hishop.Plugins.SMS\Hishop\Plugins\SMS\ymSMS.cs  验证码 模板 
+
+
+D:\商城web20250110\商城web\Hidistro.UI.Web\Handler\MemberHandler.cs  验证吗 模板 
+
+D:\商城web20250110\商城web\ysc34\Storage\master\referralposter\Posterbg
+D:\商城web20250110\商城web\Hidistro.Context\Users.cs   缓存开发 修改  余额 
+
+D:\商城web20250110\商城web\Hidistro.UI.Web\API\NewTwoDevAPI.cs    转账 API 
+
+<img src="/templates/common/images/yd_eb.jpg" width="100%"> 关注公众号 提示的二维码
+
+D:\OneDrive\商城web\Hidistro.UI.SaleSystem.CodeBehind\WAPSubmmitOrder.cs   营业时间更改
+
+

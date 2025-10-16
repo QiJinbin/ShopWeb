@@ -1,0 +1,29 @@
+邮箱注册  
+dushuhua2025@163.com  密码135246dsH    13865732106
+
+
+微信 服务号 
+绑定的邮箱  dushuhua2025@163.com  
+注册微信 的 密码 135246dsH   原始ID  gh_f54a0ea315a3 
+
+惠州市隆泰华健康管理有限公司   91441302MAEB9RYL3G   注销中   公众号 
+
+杜淑华 432426198212136481 
+
+管理员  朱美灵   420322199002262711 
+甘亮 420322198911175119  15571989678
+
+
+惠州市惠城区水口街道办事处大湖溪第1号小区B区商住综合市场C2栋首层113号商铺  （注册地址）2025年2月20日
+
+基本配置
+
+URL   http://msxh.dlmjbh.cn/api/wx.ashx
+Token   89D79BD5E495A60E
+
+EncodingAESKey    ELetZZOa0cki3Pb6gRhhICS477bkyGqoIQRPJO4nsUG
+
+APPID  wx0093fefc5e43bb9a
+
+AppSecret   b9a6b090dfc7aac067dc72eb5ded0084
+

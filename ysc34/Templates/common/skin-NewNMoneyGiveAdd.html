@@ -1,0 +1,103 @@
+﻿<hi:common_wapheader runat="server" />
+<form id="form1" runat="server">
+    <input id="hidIsOpenCertification" value="" type="hidden" runat="server" clientidmode="static" />
+    <div class="pbox">
+        <div class="tk_main">
+            <!--<div class="tk_group">
+                <label for="username">用户实名</label>
+                <div class="input-group selectReason">
+                    <input id="shipTo" runat="server" clientidmode="Static" type="text" placeholder="请输入用户实名">
+                </div>
+            </div>-->
+            <div class="tk_group">
+                <label for="username">手机号码</label>
+                <div class="input-group selectReason">
+                    <input id="cellphone" runat="server" clientidmode="Static" type="text" placeholder="请填写正确的手机号码">
+                </div>
+            </div>
+            <div class="tk_group">
+                <label for="username">转账金额</label>
+                <div class="input-group selectReason">
+                    <input id="Nmoney" runat="server" clientidmode="Static" type="text" placeholder="请填写转账金额,只能输入整数.">
+                </div>
+            </div>
+        </div>
+        <div class="btn_tk">
+            <button type="button" onclick="AddGiveMoney()" class="btn_login" id="butSubmit" clientidmode="Static">
+                添加转账申请
+            </button>
+        </div>
+        <div>
+            <p style="color: #FF0000;margin-left: 20px;">提示 : 转账每次不低于200元 !</p>
+        </div>
+    </div>
+</form>
+<hi:Common_ContextMenu id="ContextMenu" runat="server" />
+<script type="text/javascript">
+    $(document).ready(function () {
+       
+    });
+    function AddGiveMoney() {
+        //if ($("#shipTo").val() == "") {
+        //    $("#shipTo").focus();
+        //    $("#divShipToTip").show();
+        //    ShowMsg('请填写您的真实姓名', false);
+        //    return false;
+        //}
+        //else {
+        //    $("#divShipToTip").hide();
+        //}
+        if ($("#Nmoney").val() == "") {
+            $("#Nmoney").focus();
+            $("#divNmoneyTip").show();
+            ShowMsg('请填写转账金额', false);
+            return false;
+        }
+        else {
+            $("#divShipToTip").hide();
+        }
+        if (!Reg_mobbile.test($("#cellphone").val())) {
+            $("#divCellphoneTip").show();
+            ShowMsg('请填写正确的手机号码', false);
+            $("#cellphone").focus();
+            return false;
+        }
+        else {
+            $("#divCellphoneTip").hide();
+        }
+        $.ajax({
+            url: "/API/NewTwoDevAPI.ashx",
+            type: 'post',
+            dataType: 'json',
+            timeout: 10000,
+            data: {
+                action: "SubmitMemberGiveMoney",
+                shipTo: $("#shipTo").val(),
+                Nmoney: $("#Nmoney").val(),
+                cellphone: $("#cellphone").val()
+            },
+            success: function (resultData) {
+                if (!!resultData.success) {
+                    alert_h(resultData.msg);
+                    setTimeout(() => { location.href = "/WapShop/NewNMoneyGive"},1000)
+                }
+                else {
+                    if (!!resultData.msg)
+                        alert_h("添加失败,[" + resultData.msg + "]");
+                    else
+                        alert_h("添加失败");
+                }
+            }
+        });
+    }
+
+</script>
+
+<script>
+    //禁用右上角菜单
+    document.addEventListener('WeixinJSBridgeReady', function onBridgeReady() {
+        WeixinJSBridge.call('hideOptionMenu');
+    });
+</script>
+
+

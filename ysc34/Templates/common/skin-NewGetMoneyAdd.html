@@ -1,0 +1,65 @@
+﻿<hi:common_wapheader runat="server" />
+<form id="form1" runat="server">
+    <input id="hidIsOpenCertification" value="" type="hidden" runat="server" clientidmode="static" />
+    <div class="pbox">
+        <div class="tk_main">
+            <div class="tk_group">
+                <label for="username">申请提现额</label>
+                <div class="input-group selectReason">
+                    <input id="Nmoney" runat="server" clientidmode="Static" type="text" placeholder="提现收取3%手续费">
+                </div>
+            </div>
+        </div>
+        <div class="btn_tk">
+            <button type="button" onclick="AddGiveMoney()" class="btn_login" id="butSubmit" clientidmode="Static">
+                申请提现
+            </button>
+        </div>
+    </div>
+</form>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+    });
+    function AddGiveMoney() {
+        if ($("#Nmoney").val() == "") {
+            $("#Nmoney").focus();
+            $("#divNmoneyTip").show();
+            ShowMsg('请填写申请提现额', false);
+            return false;
+        }
+        else {
+            $("#divNmoneyTip").hide();
+        }
+        $.ajax({
+            url: "/API/NewTwoDevAPI.ashx",
+            type: 'post',
+            dataType: 'json',
+            timeout: 10000,
+            data: {
+                action: "SubmitMemberGetMoney",
+                Fmoney: $("#Nmoney").val()
+            },
+            success: function (resultData) {
+                if (!!resultData.success) {
+                    alert_h(resultData.msg);
+                    setTimeout(() => { location.href = "/WapShop/NewGetMoney" }, 1000)
+                }
+                else {
+                    if (!!resultData.msg)
+                        alert_h("提交申请失败,[" + resultData.msg + "]");
+                    else
+                        alert_h("提交申请失败");
+                }
+            }
+        });
+    }
+
+</script>
+
+<script>
+    //禁用右上角菜单
+    document.addEventListener('WeixinJSBridgeReady', function onBridgeReady() {
+        WeixinJSBridge.call('hideOptionMenu');
+    });
+</script>

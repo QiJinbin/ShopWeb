@@ -1,0 +1,89 @@
+﻿<hi:common_wapheader runat="server" />
+<style>
+    .coupons-nav li {
+        width: 25%;
+    }
+</style>
+<div class="bgc">
+    <ul id="myTab1" class="coupons-nav">
+        <li><a href="javascript:;" id="lifmeony">现金</a> </li>
+        <li><a href="javascript:;" id="linmoney">能量</a> </li>
+        <li><a href="javascript:;" id="lidmoney">动态</a> </li>
+        <li><a href="javascript:;" id="lismoney">静态</a> </li>
+    </ul>
+    <div class="kong">
+        <img src="/images/coupon_null.png">
+        <p>暂无记录</p>
+    </div>
+    <div class="pb_0">
+        <hi:WapTemplatedRepeater id="rptCoupons" templatefile="/Tags/skin-Common_NewUserGroupPayList.ascx"
+                                 runat="server" />
+    </div>
+       
+    </div>
+    <input type="hidden" runat="server" clientidmode="static" id="hidHasCoupon" />
+    <script>
+        //禁用右上角菜单
+        document.addEventListener('WeixinJSBridgeReady', function onBridgeReady() {
+            WeixinJSBridge.call('hideOptionMenu');
+        });
+    </script>
+    <script type="text/javascript">
+        $(function () {
+            $(".coupons_price em").hide();
+            var sourceType = getParam('sourceType');
+            if (!sourceType || sourceType == 1) {
+                $('#linmoney').addClass('border-blue');
+
+                $('#lifmeony').addClass('bg_curve_ed');
+                $('#lidmoney').addClass('bg_curve_ed');
+                $('#lismoney').addClass('bg_curve_ed');
+            }
+            else if (sourceType == 2) {
+                $('#lidmoney').addClass('border-blue');
+
+                $('#lifmeony').addClass('bg_curve_ed');
+                $('#linmoney').addClass('bg_curve_ed');
+                $('#lismoney').addClass('bg_curve_ed');
+                $('.discount').css("color", "#8e8e8e");
+            }
+            else if (sourceType == 3) {
+                $('#lismoney').addClass('border-blue');
+
+                $('#lifmeony').addClass('bg_curve_ed');
+                $('#linmoney').addClass('bg_curve_ed');
+                $('#lidmoney').addClass('bg_curve_ed');
+                $('.discount').css("color", "#8e8e8e");
+            } else if (sourceType == 4) {
+                $('#lifmeony').addClass('border-blue');
+
+                $('#linmoney').addClass('bg_curve_ed');
+                $('#lidmoney').addClass('bg_curve_ed');
+                $('#lismoney').addClass('bg_curve_ed');
+                $('.discount').css("color", "#8e8e8e");
+            } else {
+                $("#lifmeony").click();
+            }
+            var listInfo = $(".pb_0").children();
+            if (listInfo.length > 0) {
+                $(".kong").hide();
+            } else {
+                $(".kong").show();
+            }
+        });
+
+
+        $('#linmoney').click(function () {
+            location.replace('MemberGroupDoughDetail.aspx?sourceType=1');
+        });
+        $('#lidmoney').click(function () {
+            location.replace('MemberGroupDoughDetail.aspx?sourceType=2');
+        });
+        $('#lismoney').click(function () {
+            location.replace('MemberGroupDoughDetail.aspx?sourceType=3');
+        });
+        $('#lifmeony').click(function () {
+            location.replace('MemberGroupDoughDetail.aspx?sourceType=4');
+        });
+    </script>
+

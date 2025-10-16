@@ -1,0 +1,436 @@
+﻿<hi:common_wapheader runat="server" />
+
+<style>
+    .step2 ul {
+        background: #fff;
+    }
+
+    .order-list {
+        margin-top: 0.5rem;
+    }
+
+    .product_list {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .product_list .product_cont {
+            display: flex;
+            align-items: center;
+            padding-right: 5px;
+        }
+
+            .product_list .product_cont .photo {
+                flex-shrink: 0;
+                margin: 10px 10px 10px 10px;
+                width: 100px;
+            }
+
+                .product_list .product_cont .photo img {
+                    max-width: 100%;
+                }
+
+            .product_list .product_cont .cont {
+            }
+
+                .product_list .product_cont .cont p {
+                    margin: 0;
+                    color: #999;
+                    font-size: 12px;
+                }
+
+                .product_list .product_cont .cont .tit {
+                    font-size: 14px;
+                    color: #333;
+                }
+
+        .product_list .img {
+            width: 100px;
+            margin: 10px 10px 10px 10px;
+            flex-shrink: 0;
+        }
+
+            .product_list .img img {
+                max-width: 100%;
+            }
+    .pay_list {
+        border-top: 0px solid #ebebeb;
+        margin-top:-20px
+    }
+    #loading {
+        background: #fff;
+        opacity: 0.5;
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+    }
+
+    .loadingImage {
+        position: relative;
+        width: 30px;
+        height: 30px;
+        background: #2e98df;
+        border-radius: 50px;
+        animation: loadingImage 1.5s infinite linear;
+    }
+
+        .loadingImage::after {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-top: 10px solid #b160d1;
+            border-bottom: 10px solid #b160d1;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-radius: 50px;
+            content: '';
+            top: -20px;
+            left: -20px;
+            animation: loadingImage_after 1.5s infinite linear;
+        }
+
+    @keyframes loadingImage {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        50% {
+            transform: rotate(180deg);
+            background: #2ecc71;
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    @keyframes loadingImage_after {
+        0% {
+            border-top: 10px solid #b160d1;
+            border-bottom: 10px solid #b160d1;
+        }
+
+        50% {
+            border-top: 10px solid #2e98df;
+            border-bottom: 10px solid #2e98df;
+        }
+
+        100% {
+            border-top: 10px solid #b160d1;
+            border-bottom: 10px solid #b160d1;
+        }
+    }
+    .att-popup-footer {
+        background: #fff;
+    }
+</style>
+
+<div class=" bgc">
+    <header class="orderlist_tab">
+        <ul id="head_tab">
+            <hi:WapTemplatedRepeater id="rptGroupBuyArea" templatefile="/Tags/skin-Common_NewGroupBuyingIndexHeader.ascx"
+                                     runat="server" />
+        </ul>
+    </header>
+
+    <div class="kong" style="display:none;">
+        <img src="/images/coupon_null.png">
+        <p>暂无活动</p>
+    </div>
+    <div id="loading" style="display:none;">
+        <div class="loadingImage"></div>
+    </div>
+    <div id="divorderlist">
+        <hi:WapTemplatedRepeater id="rptGroupBuyInfo" templatefile="/Tags/skin-Common_NewGroupBuyingIndex.ascx"
+                                 runat="server" />
+    </div>
+</div>
+
+<hi:Common_ContextMenu id="ContextMenu" runat="server" visible="false" />
+
+<!-- 弹出录入商品数量-->
+<div class="att-popup">
+    <div class="att-popup-container">
+        <div class="att-popup-header">
+            <div class="thumb pull-left">
+                <img src="/images/newtwodev/GroupBuyLeft.jpeg" style="border-width: 0px;">
+            </div>
+            <div class="info pull-left">
+                <div class="p_price_1" id="prediv">
+                    
+                </div>
+                <div class="p_price_1" id="buymessage">
+                    <!--团购余额：<i class="color_6" id="divUnPayAmt"></i>-->
+                </div>
+
+
+            </div>
+            <a href="#" class="att-popup-close pop_close icon-icon_close_48"></a>
+        </div>
+        <div class="att-popup-body">
+            <div class="item">
+                <a name="specification" id="specification"></a>
+                <div class="goods-num">
+                    <a name="buyQuantity" id="buyQuantity"></a>
+                    <div class="text-muted">数量：</div>
+                    <div id="spSub" class="shopcart-add">
+                        -
+                    </div>
+                    <input type="number" min="1" id="buyNum" size="10" value="0" />
+                    <div id="spAdd" class="shopcart-minus">
+                        +
+                    </div>
+                    <div id="divMoney" class="stock-control">
+                        
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <ul class="pay_list">
+            <li>
+                <label class="label-checkbox item-content" id="lblist1">
+                    <input type="radio" name="chk_paymentlist" id="chk_paymentlist1" value="1" checked="checked" />
+                    <div class="item-media"><i class="icon icon-form-checkbox"></i></div>
+                    <div class="pay_name">能量</div><span id="spnimg1" class="icon_prepay"></span>
+                </label>
+                <label class="label-checkbox item-content" id="lblist2">
+                    <input type="radio" name="chk_paymentlist" id="chk_paymentlist2" value="2" disabled />
+                    <div class="item-media"><i class="icon icon-form-checkbox"></i></div>
+                    <div class="pay_name">动态</div><span id="spnimg2" class="icon_wepay"></span>
+                </label>
+                <label class="label-checkbox item-content"  id="lblist3">
+                    <input type="radio" name="chk_paymentlist" id="chk_paymentlist3" value="3" disabled />
+                    <div class="item-media"><i class="icon icon-form-checkbox"></i></div>
+                    <div class="pay_name">静态</div><span id="spnimg3" class="icon_wepay"></span>
+                </label>
+
+            </li>
+        </ul>
+        <div class="pay_price">
+            订单实付：<span id="spanPayTotal">0</span>
+        </div>
+        <div class="att-popup-footer operbtns">
+            <button class="btn btn-warning btn-yes" id="submitButton"  style="display:none;" runat="server" clientidmode="Static" type="shoppingBtn">确 定</button>
+        </div>
+        <div class="att-popup-footer operbtns" style="display:none;">
+            <button class="buy b_r_0 mg_0" id="btnSignBuy" style="width:50%">
+                立即购买
+            </button>
+            <button id="btnAddCart" class="add_cart b_r_0 mg_0" style="width:50%">
+                加入购物车
+            </button>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" runat="server" clientidmode="static" id="hidHasCoupon" />
+<script>
+    //禁用右上角菜单
+    document.addEventListener('WeixinJSBridgeReady', function onBridgeReady() {
+        WeixinJSBridge.call('hideOptionMenu');
+    });
+</script>
+<script type="text/javascript">
+    var _groupSumAmt = 0;
+    var _groupFnishAmt = 0;
+    var _userSumAmt = 0;
+    var _userMaxAmt = 0;
+    var _payType = 0;
+    var _baseAmt = 0;
+    var _Smoney = 0;
+    var _Nmoney = 0;
+    var _Dmoney = 0;
+    var _payAmt = 0;
+    var _userMaxQuantity = 0;
+    var _userMoney = 0;
+    var _payMoney = 0;
+    var _groupID = 0;//当前活动
+
+    $(function () {
+        var areaType = getParam('Type');
+        //循环区域
+        $("#head_tab").find("li").each((index, item) => {
+            var areaID = $(item).attr("id")
+            areaType = areaType || areaID;
+            $(item).click(function () {
+                location.replace('NewGroupBuyingIndex.aspx?Type=' + areaID + '');
+            });
+        })
+        //循环区域内活动
+        $(".order-list").each((index, item) => {
+            var groupID = $(item).attr("id")
+            $("#rightimg" + groupID + "").click(function () {
+                $("#loading").show();
+                $("#submitButton").hide();
+                $("#buymessage").empty();
+                _groupID = groupID;
+                $.ajax({
+                    type: "POST",
+                    url: "/API/NewTwoDevAPI.ashx",
+                    dataType: 'json',
+                    data: { action: "GetGroupAndMemberAct", groupID: groupID },
+                    success: function (result) {
+                        $("#loading").hide();
+                        $("#submitButton").hide();
+                        if (!!result.success) {
+                            if (!result.data) {
+                                alert_h("查询到的会员资金账户和团购情况数据异常!");
+                            } else {
+                                resetPayPop();
+                                _groupSumAmt = result.data.groupSumAmt;
+                                _groupFnishAmt = result.data.groupFnishAmt;
+                                _userSumAmt = result.data.userSumAmt;
+                                _userMaxAmt = result.data.userMaxAmt;
+                                _payType = result.data.payType;
+                                _userMaxQuantity = result.data.Quantity;
+                                _baseAmt = result.data.baseAmt;
+                                _Nmoney = result.data.Nmoney;
+                                _Dmoney = result.data.Dmoney;
+                                _Smoney = result.data.Smoney;
+                                _payMoney = result.data.payMoney;
+                                switch (_payType) {
+                                    case 1:
+                                        $("#divMoney").html("能量余额：" + _Nmoney + "");
+                                        $("#chk_paymentlist1").click();
+                                        $("#chk_paymentlist2").attr("disabled", "disabled");
+                                        $("#chk_paymentlist3").attr("disabled", "disabled");
+                                        $("#lblist2").attr("style", "background-color:#eeeeee");
+                                        $("#lblist3").attr("style", "background-color:#eeeeee");
+                                        $("#spnimg1").attr("class", "icon_prepay");
+                                        $("#spnimg2").attr("class", "icon_wepay");
+                                        $("#spnimg3").attr("class", "icon_wepay");
+                                        _userMoney = _Nmoney;
+                                        break;
+                                    case 2:
+                                        $("#divMoney").html("动态余额：" + _Dmoney + "");
+                                        $("#chk_paymentlist2").click();
+                                        $("#chk_paymentlist1").attr("disabled", "disabled");
+                                        $("#chk_paymentlist3").attr("disabled", "disabled");
+                                        $("#lblist1").attr("style", "background-color:#eeeeee");
+                                        $("#lblist3").attr("style", "background-color:#eeeeee");
+                                        $("#spnimg2").attr("class", "icon_prepay");
+                                        $("#spnimg1").attr("class", "icon_wepay");
+                                        $("#spnimg3").attr("class", "icon_wepay");
+                                        _userMoney = _Dmoney;
+                                        break;
+                                    case 3:
+                                        $("#divMoney").html("静态余额：" + _Smoney + "");
+                                        $("#chk_paymentlist3").click();
+                                        $("#chk_paymentlist1").attr("disabled", "disabled");
+                                        $("#chk_paymentlist2").attr("disabled", "disabled");
+                                        $("#lblist1").attr("style", "background-color:#eeeeee");
+                                        $("#lblist2").attr("style", "background-color:#eeeeee");
+                                        $("#spnimg3").attr("class", "icon_prepay");
+                                        $("#spnimg1").attr("class", "icon_wepay");
+                                        $("#spnimg2").attr("class", "icon_wepay");
+                                        _userMoney = _Smoney;
+                                        break;
+                                }
+                                if (!!result.data.showBuy) {
+                                    $("#submitButton").show();
+                                }
+                                if (!!result.data.showMsg) {
+                                    $("#buymessage").html(result.data.showMsg);
+                                }
+                                $("#buyNum").val(_userMaxQuantity);
+                                $("#spanPayTotal").html(_payMoney);
+                                //$("#divUnPayAmt").html(_groupSumAmt - _groupFnishAmt);
+                                $('.att-popup').addClass('is-visible');
+                            }
+                        } else {
+                            alert_h(result.msg);
+                        }
+                    }
+                });
+            });
+        })
+
+        $("#link" + areaType + "").addClass('border-blue');
+        var listInfo = $("#divorderlist").children();
+        if (listInfo.length > 0) {
+            $(".kong").hide();
+        } else {
+            $(".kong").show();
+        }
+        //购买按钮绑定
+        $("#submitButton").bind("click", () => {
+            $("#loading").show();
+            var quantity = parseInt($("#buyNum").val());
+            $.ajax({
+                type: "POST",
+                url: "/API/NewTwoDevAPI.ashx",
+                dataType: 'json',
+                data: { action: "SubmitGroupDetail", groupID: _groupID, buyQuantity: quantity, payType: _payType },
+                success: function (result) {
+                    $("#loading").hide();
+                    if (!!result.success) {
+                        alert_h(result.msg);
+                        setTimeout(() => {
+                            location.replace('NewGroupBuyingIndex.aspx?Type=' + areaType + '');
+                        }, 1000);
+                    } else {
+                        alert_h(result.msg);
+                    }
+                }
+            });
+        });
+        //数量加
+        $("#spAdd").bind("click", function () {
+            var num = parseInt($("#buyNum").val());
+            if (isNaN(num) || num < 0) {
+                num = 0;
+            }
+            num += 1;
+            _payAmt = _baseAmt * num;
+            if (_payAmt > _userMoney) {
+                alert_h("不能超过会员余额(" + _userMoney + ")");
+            } else {
+                $("#buyNum").val(num);
+                $("#spanPayTotal").html(_payAmt)
+            }
+        });
+        //数量减
+        $("#spSub").bind("click", function () {
+            var num = parseInt($("#buyNum").val());
+            if (num > 0) {
+                num = num - 1;
+                $("#buyNum").val(num);
+                _payAmt = _baseAmt * num
+                $("#spanPayTotal").html(_payAmt)
+            }
+        });
+    });
+    //支付方式区域重置状态
+    function resetPayPop() {
+        _userMoney = 0;
+        $("#buyNum").val(0);//数量
+        $("#spanPayTotal").html("0");//订单实付
+        $("#chk_paymentlist1").removeAttr("checked");
+        $("#chk_paymentlist1").removeAttr("disabled");
+        $("#chk_paymentlist2").removeAttr("checked");
+        $("#chk_paymentlist2").removeAttr("disabled");
+        $("#chk_paymentlist3").removeAttr("checked");
+        $("#chk_paymentlist3").removeAttr("disabled");
+        $("#lblist1").removeAttr("style");
+        $("#lblist2").removeAttr("style");
+        $("#lblist3").removeAttr("style");
+    }
+    function goToUse(productIds) {
+        if (productIds == "") {
+            location.replace("Default.aspx");
+        }
+        else {
+            location.replace("ProductList.aspx?productIds=" + productIds);
+        }
+    }
+</script>
+
+

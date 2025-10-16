@@ -1,0 +1,16 @@
+﻿<hi:common_wapheader runat="server" />
+
+<div class="pb_0">
+    <hi:WapTemplatedRepeater id="rptvShipping" templatefile="/Tags/skin-Common_NewNMoneyGive.ascx"
+                             runat="server" />
+</div>
+<div class="btn_tk" style=" position:fixed; bottom:0;z-index:9999;">
+    <a id="aLinkToAdd" runat="server"><input id="AddAddress" type="button" class="btn_login" style=" margin-bottom:0;" value="会员转账"></a>
+</div>
+<hi:Common_ContextMenu id="ContextMenu" runat="server" />
+<script>
+    //禁用右上角菜单
+    document.addEventListener('WeixinJSBridgeReady', function onBridgeReady() {
+        WeixinJSBridge.call('hideOptionMenu');
+    });
+</script>

@@ -1,0 +1,42 @@
+YSC_0000001   姓名 保留一 昵称 商城一 密码  123456QW@1  交易密码相同   手机号码 13500010001
+YSC_0000002   姓名 保留一 昵称 商城一 密码  123456QW@1  交易密码相同   手机号码 13500010002
+
+从八开始准备   分享二维码   YSC_0000008 系统ID 33 密码 123456QW@1
+
+余额  清零  update aspnet_Members set Balance=0 ,RequestBalance=0 where UserId in(1,2,3,5,31,32,33,34)  
+
+select * from aspnet_Referrals   分享二维码
+
+二维码数据清除 
+
+转账数据清除 
+delete Rogs_MemberAccount_GiveNMoney where AutoID>3
+update Rogs_MemberAccount_GiveNMoney set Fusersend=5,Fuserrev=33,Nmoney=1 where AutoID=3
+
+update aspnet_Referrals set ShopName='禁止使用(1)' where UserId=1
+update aspnet_Referrals set ShopName='禁止使用(2)' where UserId=2
+update aspnet_Referrals set ShopName='禁止使用(5)' where UserId=5
+update aspnet_Referrals set ShopName='禁止使用(31)' where UserId=31
+update aspnet_Referrals set ShopName='禁止使用(32)' where UserId=32
+
+每日处理 一下会员数据
+ReferralSum 推荐人数量 每日处理 报单时 累计 
+ProxySum  累加散下代理的数量 
+Repurchase  复购累加
+ReferralProxy  直推代理数量 
+Initial=3  代理 订单触发生成会员 一直保留  
+
+
+update Rogs_HubeiMember set ReferralSum=2, ProxySum=7,Initial=3,Username='保留一'  where UserId=1
+update Rogs_HubeiMember set ReferralSum=3, ProxySum=5,Initial=3,Username='保留二'  where UserId=2
+update Rogs_HubeiMember set ReferralSum=0, ProxySum=0,Initial=3,Username='保留三'  where UserId=3
+update Rogs_HubeiMember set ReferralSum=2, ProxySum=2,Initial=3,Username='保留五'  where UserId=5
+update Rogs_HubeiMember set ReferralSum=0, ProxySum=0,Initial=3,Username='保留六'  where UserId=31
+update Rogs_HubeiMember set ReferralSum=0, ProxySum=0,Initial=3,Username='保留七'  where UserId=32
+update Rogs_HubeiMember set ReferralSum=0, ProxySum=0,Initial=3,Username='保留八'  where UserId=33
+update Rogs_HubeiMember set ReferralSum=0, ProxySum=0,Initial=3,Username='保留九'  where UserId=34
+
+
+exec sp_executesql N'
+
+INSERT INTO aspnet_Referrals(UserId,ReferralStatus,RequetReason,RequetDate,AuditDate,IsRepeled,RepelTime,RepelReason,ShopName,BannerUrl,GradeId,CellPhone,Email,RefusalReason)VALUES(@UserId,@ReferralStatus,@RequetReason,@RequetDate,@AuditDate,@IsRepeled,@RepelTime,@RepelReason,@ShopName,@BannerUrl,@GradeId,@CellPhone,@Email,@RefusalReason)',N'@UserId int,@ReferralStatus int,@RequetReason nvarchar(81),@RequetDate datetime,@AuditDate datetime,@IsRepeled bit,@RepelTime datetime,@RepelReason nvarchar(4000),@ShopName nvarchar(3),@BannerUrl nvarchar(4000),@GradeId int,@CellPhone nvarchar(11),@Email nvarchar(4000),@RefusalReason nvarchar(4000)',@UserId=3,@ReferralStatus=1,@RequetReason=N'{"Address":"","CellPhone":"13500030003","Email":"","RealName":"保留三","RegionId":0}',@RequetDate='2025-02-11 23:34:27.800',@AuditDate=NULL,@IsRepeled=0,@RepelTime=NULL,@RepelReason=NULL,@ShopName=N'123',@BannerUrl=N'',@GradeId=0,@CellPhone=N'13500030003',@Email=N'',@RefusalReason=NULL

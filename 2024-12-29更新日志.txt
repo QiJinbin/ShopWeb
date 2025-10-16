@@ -1,0 +1,13 @@
+exec cp_Rogs_Hubeimoney_Check @Fperiod=20250123,@MainID=6,@Fplan=1
+
+select * form Rogs_Dmoney_Count
+
+-查询并创建二代用户直推奖 写入计算表 	  FDmoney2 
+
+Rogs_HubeiMember
+
+ReferralSum  直推统计  核定会员等级时 进行计算
+
+ReferralAdd  直推累加  在计算奖金时 伴随着计算添加  解决一次性直推三人
+
+D:\商城web20250224\商城web20250224\商城web\Hidistro.Context\Users.cs    此处是个人中心页面  刷新 更新个人信息 余额
